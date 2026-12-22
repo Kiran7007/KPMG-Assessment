@@ -59,20 +59,10 @@ com.kiran.banking
 
 ## App Screenshots
 
-### 1. Splash Screen
-<img src="screenshots/splash_screen.png" width="220" alt="Splash Screen">
+| Splash Screen | Login Screen | Account Summary (Home) |
+| :---: | :---: | :---: |
+| <img src="screenshots/splash_screen.png" width="220" alt="Splash Screen"> | <img src="screenshots/login_screen.png" width="220" alt="Login Screen"> | <img src="screenshots/home_screen.png" width="220" alt="Account Summary"> |
 
-### 2. Login Screen
-<img src="screenshots/login_screen.png" width="220" alt="Login Screen">
-
-### 3. Account Summary (Home Screen)
-<img src="screenshots/home_screen.png" width="220" alt="Account Summary">
-
-### 4. Payments & Transfers Screen
-<img src="screenshots/payments_screen.png" width="220" alt="Payments & Transfers Screen">
-
-### 5. Cards Management Screen
-<img src="screenshots/cards_screen.png" width="220" alt="Cards Management Screen">
-
-### 6. Customer Profile Screen
-<img src="screenshots/profile_screen.png" width="220" alt="Customer Profile Screen">
+| Payments & Transfers | Cards Management | Customer Profile |
+| :---: | :---: | :---: |
+| <img src="screenshots/payments_screen.png" width="220" alt="Payments & Transfers"> | <img src="screenshots/cards_screen.png" width="220" alt="Cards Management"> | <img src="screenshots/profile_screen.png" width="220" alt="Customer Profile"> |
