@@ -54,3 +54,25 @@ com.kiran.banking
 ## Demo Credentials
 - **Username:** `testuser`
 - **Password:** `Password123`
+
+---
+
+## App Screenshots
+
+### 1. Splash Screen
+![Splash Screen](screenshots/splash_screen.png)
+
+### 2. Login Screen
+![Login Screen](screenshots/login_screen.png)
+
+### 3. Account Summary (Home Screen)
+![Account Summary](screenshots/home_screen.png)
+
+### 4. Payments & Transfers Screen
+![Payments Screen](screenshots/payments_screen.png)
+
+### 5. Cards Management Screen
+![Cards Screen](screenshots/cards_screen.png)
+
+### 6. Customer Profile Screen
+![Profile Screen](screenshots/profile_screen.png)
