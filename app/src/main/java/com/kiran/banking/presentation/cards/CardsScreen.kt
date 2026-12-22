@@ -23,8 +23,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kiran.banking.ui.theme.KpmgTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -91,21 +93,6 @@ fun CardsScreen(
                     }
                 }
             }
-
-            Spacer(modifier = Modifier.height(32.dp))
-
-            Text(
-                text = "Card Controls",
-                style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                modifier = Modifier.align(Alignment.Start)
-            )
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = "Freeze card, view PIN, or request a replacement card.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f),
-                modifier = Modifier.align(Alignment.Start)
-            )
         }
     }
 }
@@ -127,5 +114,13 @@ private fun RowFooter() {
             text = "EXPIRES 12/28",
             style = MaterialTheme.typography.labelSmall.copy(color = Color.White.copy(alpha = 0.8f))
         )
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun CardsScreenPreview() {
+    KpmgTheme {
+        CardsScreen()
     }
 }

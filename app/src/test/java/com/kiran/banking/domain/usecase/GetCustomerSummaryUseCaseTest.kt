@@ -30,12 +30,12 @@ class GetCustomerSummaryUseCaseTest {
     fun `invoke aggregates user and accounts successfully`() = runTest {
         val mockUser = User(
             id = 1,
-            name = "Kiran Punwatkar",
-            username = "kiran.punwatkar",
-            email = "kiran.punwatkar@gmail.com",
-            phone = "+91 8055717007",
-            city = "Mumbai",
-            companyName = "KPMG"
+            name = "Leanne Graham",
+            username = "Bret",
+            email = "Sincere@april.biz",
+            phone = "1-770-736-8031",
+            city = "Gwenborough",
+            companyName = "Romaguera-Crona"
         )
         val mockAccounts = listOf(
             BankAccount("1", "Current Account", "**** 1234", "£5,250.00", "£", 5250.0)
@@ -48,7 +48,7 @@ class GetCustomerSummaryUseCaseTest {
 
         assertTrue(result is Result.Success)
         val summary = (result as Result.Success).data
-        assertEquals("Kiran Punwatkar", summary.user.name)
+        assertEquals("Leanne Graham", summary.user.name)
         assertEquals(1, summary.accounts.size)
         assertEquals("Current Account", summary.accounts.first().accountType)
     }

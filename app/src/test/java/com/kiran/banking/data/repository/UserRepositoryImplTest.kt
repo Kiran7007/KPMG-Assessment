@@ -30,13 +30,13 @@ class UserRepositoryImplTest {
     fun `getCustomer returns Success when api call is successful`() = runTest {
         val sampleUserDto = UserDto(
             id = 1,
-            name = "Kiran Punwatkar",
-            username = "kiran.punwatkar",
-            email = "kiran.punwatkar@gmail.com",
-            address = AddressDto("Kulas Light", "Apt. 556", "Mumbai", "400001"),
-            phone = "+91 8055717007",
-            website = "kpmg.org",
-            company = CompanyDto("KPMG", "Consulting", "bs")
+            name = "Leanne Graham",
+            username = "Bret",
+            email = "Sincere@april.biz",
+            address = AddressDto("Kulas Light", "Apt. 556", "Gwenborough", "92998-3874"),
+            phone = "1-770-736-8031",
+            website = "hildegard.org",
+            company = CompanyDto("Romaguera-Crona", "Multi-layered", "bs")
         )
         coEvery { api.getUsers() } returns Response.success(listOf(sampleUserDto))
 
@@ -44,10 +44,9 @@ class UserRepositoryImplTest {
 
         assertTrue(result is Result.Success)
         val successResult = result as Result.Success
-        assertEquals("Kiran Punwatkar", successResult.data.name)
-        assertEquals("kiran.punwatkar", successResult.data.username)
-        assertEquals("kiran.punwatkar@gmail.com", successResult.data.email)
-        assertEquals("+91 8055717007", successResult.data.phone)
+        assertEquals("Leanne Graham", successResult.data.name)
+        assertEquals("Bret", successResult.data.username)
+        assertEquals("Sincere@april.biz", successResult.data.email)
     }
 
     @Test

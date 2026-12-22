@@ -38,7 +38,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.kiran.banking.ui.theme.KpmgTheme
 
 @Composable
 fun LoginScreen(
@@ -47,7 +49,6 @@ fun LoginScreen(
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.uiState.collectAsState()
-    val keyboardController = LocalSoftwareKeyboardController.current
 
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
@@ -56,6 +57,21 @@ fun LoginScreen(
             }
         }
     }
+
+    LoginContent(
+        state = state,
+        onIntent = viewModel::processIntent,
+        modifier = modifier
+    )
+}
+
+@Composable
+fun LoginContent(
+    state: LoginUiState,
+    onIntent: (LoginIntent) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val keyboardController = LocalSoftwareKeyboardController.current
 
     Box(
         modifier = modifier
@@ -99,7 +115,7 @@ fun LoginScreen(
                 ) {
                     if (state.generalError != null) {
                         Text(
-                            text = state.generalError!!,
+                            text = state.generalError,
                             color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodyMedium,
                             modifier = Modifier.padding(bottom = 16.dp)
@@ -108,7 +124,7 @@ fun LoginScreen(
 
                     OutlinedTextField(
                         value = state.username,
-                        onValueChange = { viewModel.processIntent(LoginIntent.OnUsernameChanged(it)) },
+                        onValueChange = { onIntent(LoginIntent.OnUsernameChanged(it)) },
                         label = { Text("Username") },
                         leadingIcon = {
                             Icon(Icons.Default.Person, contentDescription = "Username Icon")
@@ -116,7 +132,7 @@ fun LoginScreen(
                         isError = state.usernameError != null,
                         supportingText = {
                             if (state.usernameError != null) {
-                                Text(state.usernameError!!, color = MaterialTheme.colorScheme.error)
+                                Text(state.usernameError, color = MaterialTheme.colorScheme.error)
                             }
                         },
                         singleLine = true,
@@ -131,13 +147,13 @@ fun LoginScreen(
 
                     OutlinedTextField(
                         value = state.password,
-                        onValueChange = { viewModel.processIntent(LoginIntent.OnPasswordChanged(it)) },
+                        onValueChange = { onIntent(LoginIntent.OnPasswordChanged(it)) },
                         label = { Text("Password") },
                         leadingIcon = {
                             Icon(Icons.Default.Lock, contentDescription = "Password Icon")
                         },
                         trailingIcon = {
-                            IconButton(onClick = { viewModel.processIntent(LoginIntent.OnTogglePasswordVisibility) }) {
+                            IconButton(onClick = { onIntent(LoginIntent.OnTogglePasswordVisibility) }) {
                                 Text(
                                     text = if (state.isPasswordVisible) "Hide" else "Show",
                                     style = MaterialTheme.typography.labelSmall
@@ -148,7 +164,7 @@ fun LoginScreen(
                         isError = state.passwordError != null,
                         supportingText = {
                             if (state.passwordError != null) {
-                                Text(state.passwordError!!, color = MaterialTheme.colorScheme.error)
+                                Text(state.passwordError, color = MaterialTheme.colorScheme.error)
                             }
                         },
                         singleLine = true,
@@ -159,7 +175,7 @@ fun LoginScreen(
                         keyboardActions = KeyboardActions(
                             onDone = {
                                 keyboardController?.hide()
-                                viewModel.processIntent(LoginIntent.OnLoginClicked)
+                                onIntent(LoginIntent.OnLoginClicked)
                             }
                         ),
                         modifier = Modifier.fillMaxWidth()
@@ -170,7 +186,7 @@ fun LoginScreen(
                     Button(
                         onClick = {
                             keyboardController?.hide()
-                            viewModel.processIntent(LoginIntent.OnLoginClicked)
+                            onIntent(LoginIntent.OnLoginClicked)
                         },
                         enabled = !state.isLoading,
                         shape = RoundedCornerShape(8.dp),
@@ -191,23 +207,19 @@ fun LoginScreen(
                             )
                         }
                     }
-
-                    Spacer(modifier = Modifier.height(16.dp))
-
-                    TextButton(
-                        onClick = {
-                            viewModel.processIntent(LoginIntent.OnUsernameChanged("kiran.punwatkar"))
-                            viewModel.processIntent(LoginIntent.OnPasswordChanged("Password123"))
-                        }
-                    ) {
-                        Text(
-                            text = "Fill Demo Credentials (kiran.punwatkar | Password123)",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.secondary
-                        )
-                    }
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun LoginScreenPreview() {
+    KpmgTheme {
+        LoginContent(
+            state = LoginUiState(username = "kiran.punwatkar"),
+            onIntent = {}
+        )
     }
 }

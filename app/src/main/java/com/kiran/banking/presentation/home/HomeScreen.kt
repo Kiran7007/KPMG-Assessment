@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.automirrored.filled.ExitToApp
 import androidx.compose.material.icons.filled.Email
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Refresh
@@ -30,7 +29,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -45,13 +43,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.kiran.banking.domain.model.BankAccount
+import com.kiran.banking.domain.model.User
+import com.kiran.banking.ui.theme.KpmgTheme
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
     viewModel: HomeViewModel,
-    onNavigateToLogin: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.uiState.collectAsState()
@@ -63,6 +63,20 @@ fun HomeScreen(
         )
     }
 
+    HomeContent(
+        state = state,
+        onIntent = { viewModel.processIntent(it) },
+        modifier = modifier
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun HomeContent(
+    state: HomeUiState,
+    onIntent: (HomeIntent) -> Unit,
+    modifier: Modifier = Modifier
+) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -71,21 +85,6 @@ fun HomeScreen(
                         text = "Account Summary",
                         style = MaterialTheme.typography.titleLarge.copy(fontWeight = FontWeight.Bold)
                     )
-                },
-                actions = {
-                    IconButton(onClick = { viewModel.processIntent(HomeIntent.RefreshCustomerSummary) }) {
-                        Icon(Icons.Default.Refresh, contentDescription = "Refresh Data")
-                    }
-                    IconButton(onClick = {
-                        viewModel.processIntent(HomeIntent.OnLogoutClicked)
-                        onNavigateToLogin()
-                    }) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ExitToApp,
-                            contentDescription = "Logout",
-                            tint = MaterialTheme.colorScheme.error
-                        )
-                    }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface
@@ -96,7 +95,7 @@ fun HomeScreen(
     ) { innerPadding ->
         PullToRefreshBox(
             isRefreshing = state.isRefreshing,
-            onRefresh = { viewModel.processIntent(HomeIntent.RefreshCustomerSummary) },
+            onRefresh = { onIntent(HomeIntent.RefreshCustomerSummary) },
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
@@ -139,12 +138,12 @@ fun HomeScreen(
                             )
                             Spacer(modifier = Modifier.height(8.dp))
                             Text(
-                                text = state.errorMessage!!,
+                                text = state.errorMessage,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.7f)
                             )
                             Spacer(modifier = Modifier.height(24.dp))
-                            Button(onClick = { viewModel.processIntent(HomeIntent.OnRetryClicked) }) {
+                            Button(onClick = { onIntent(HomeIntent.OnRetryClicked) }) {
                                 Icon(Icons.Default.Refresh, contentDescription = null)
                                 Spacer(modifier = Modifier.width(8.dp))
                                 Text("Retry")
@@ -179,7 +178,7 @@ fun HomeScreen(
                         items(state.accounts, key = { it.id }) { account ->
                             AccountCard(
                                 account = account,
-                                onClick = { viewModel.processIntent(HomeIntent.OnAccountSelected(account)) }
+                                onClick = { onIntent(HomeIntent.OnAccountSelected(account)) }
                             )
                         }
                     }
@@ -190,7 +189,7 @@ fun HomeScreen(
 }
 
 @Composable
-private fun CustomerHeaderCard(user: com.kiran.banking.domain.model.User) {
+private fun CustomerHeaderCard(user: User) {
     Card(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
@@ -271,7 +270,7 @@ private fun CustomerHeaderCard(user: com.kiran.banking.domain.model.User) {
 
 @Composable
 private fun AccountCard(
-    account: com.kiran.banking.domain.model.BankAccount,
+    account: BankAccount,
     onClick: () -> Unit
 ) {
     Card(
@@ -329,5 +328,30 @@ private fun AccountCard(
                 }
             }
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun HomeScreenPreview() {
+    KpmgTheme {
+        HomeContent(
+            state = HomeUiState(
+                user = User(
+                    id = 1,
+                    name = "Kiran Punwatkar",
+                    username = "kiran.punwatkar",
+                    email = "kiran.punwatkar@gmail.com",
+                    phone = "+91 8055717007",
+                    city = "Mumbai",
+                    companyName = "KPMG"
+                ),
+                accounts = listOf(
+                    BankAccount("1", "Current Account", "**** 1234", "£5,250.00", "£", 5250.0),
+                    BankAccount("2", "Savings Account", "**** 5678", "£12,750.00", "£", 12750.0)
+                )
+            ),
+            onIntent = {}
+        )
     }
 }

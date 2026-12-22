@@ -22,5 +22,4 @@ sealed interface HomeIntent {
 
 sealed interface HomeEffect {
     data object NavigateToLogin : HomeEffect
-    data class ShowToast(val message: String) : HomeEffect
 }

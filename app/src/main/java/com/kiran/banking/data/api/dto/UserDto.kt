@@ -30,11 +30,11 @@ data class CompanyDto(
 fun UserDto.toDomain(): User {
     return User(
         id = id,
-        name = "Kiran Punwatkar",
-        username = "kiran.punwatkar",
-        email = "kiran.punwatkar@gmail.com",
-        phone = "+91 8055717007",
-        city = address?.city.orEmpty().ifEmpty { "Mumbai" },
-        companyName = company?.name.orEmpty().ifEmpty { "KPMG" }
+        name = name.orEmpty(),
+        username = username.orEmpty(),
+        email = email.orEmpty(),
+        phone = phone.orEmpty(),
+        city = address?.city.orEmpty(),
+        companyName = company?.name.orEmpty()
     )
 }

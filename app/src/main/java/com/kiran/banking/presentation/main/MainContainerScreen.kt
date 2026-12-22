@@ -77,10 +77,7 @@ fun MainContainerScreen(
             modifier = Modifier.padding(innerPadding)
         ) {
             composable(BottomNavTab.Home.route) {
-                HomeScreen(
-                    viewModel = homeViewModel,
-                    onNavigateToLogin = onNavigateToLogin
-                )
+                HomeScreen(viewModel = homeViewModel)
             }
             composable(BottomNavTab.Payments.route) {
                 PaymentsScreen()

@@ -29,17 +29,20 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.kiran.banking.domain.model.User
 import com.kiran.banking.presentation.home.HomeIntent
 import com.kiran.banking.presentation.home.HomeViewModel
+import com.kiran.banking.ui.theme.KpmgTheme
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ProfileScreen(
     viewModel: HomeViewModel,
@@ -47,8 +50,27 @@ fun ProfileScreen(
     modifier: Modifier = Modifier
 ) {
     val state by viewModel.uiState.collectAsState()
-    val user = state.user
 
+    LaunchedEffect(Unit) {
+        viewModel.effect.collect {
+            onNavigateToLogin()
+        }
+    }
+
+    ProfileContent(
+        user = state.user,
+        onLogout = { viewModel.processIntent(HomeIntent.OnLogoutClicked) },
+        modifier = modifier
+    )
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun ProfileContent(
+    user: User?,
+    onLogout: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Scaffold(
         topBar = {
             TopAppBar(
@@ -118,10 +140,7 @@ fun ProfileScreen(
             }
 
             Button(
-                onClick = {
-                    viewModel.processIntent(HomeIntent.OnLogoutClicked)
-                    onNavigateToLogin()
-                },
+                onClick = onLogout,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
                 shape = RoundedCornerShape(8.dp),
                 modifier = Modifier
@@ -168,5 +187,24 @@ private fun ProfileInfoRow(
                 style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold)
             )
         }
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun ProfileScreenPreview() {
+    KpmgTheme {
+        ProfileContent(
+            user = User(
+                id = 1,
+                name = "Kiran Punwatkar",
+                username = "kiran.punwatkar",
+                email = "kiran.punwatkar@gmail.com",
+                phone = "+91 8055717007",
+                city = "Hyderabad",
+                companyName = "KPMG"
+            ),
+            onLogout = {}
+        )
     }
 }

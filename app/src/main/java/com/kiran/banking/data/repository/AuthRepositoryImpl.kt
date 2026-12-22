@@ -11,20 +11,11 @@ import javax.inject.Singleton
 @Singleton
 class AuthRepositoryImpl @Inject constructor() : AuthRepository {
 
-    private val _isLoggedIn = MutableStateFlow(false)
-
     override suspend fun login(username: String, password: String): Result<Boolean> {
         return if ((username == "kiran.punwatkar" || username == "testuser") && password == "Password123") {
-            _isLoggedIn.value = true
             Result.Success(true)
         } else {
             Result.Error(401, "Invalid username or password. Please try again.")
         }
     }
-
-    override suspend fun logout() {
-        _isLoggedIn.value = false
-    }
-
-    override fun isLoggedIn(): Flow<Boolean> = _isLoggedIn.asStateFlow()
 }

@@ -4,7 +4,6 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.kiran.banking.core.result.Result
 import com.kiran.banking.domain.usecase.GetCustomerSummaryUseCase
-import com.kiran.banking.domain.usecase.LogoutUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,8 +16,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val getCustomerSummaryUseCase: GetCustomerSummaryUseCase,
-    private val logoutUseCase: LogoutUseCase
+    private val getCustomerSummaryUseCase: GetCustomerSummaryUseCase
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(HomeUiState())
@@ -78,7 +76,6 @@ class HomeViewModel @Inject constructor(
 
     private fun performLogout() {
         viewModelScope.launch {
-            logoutUseCase()
             _effect.send(HomeEffect.NavigateToLogin)
         }
     }
